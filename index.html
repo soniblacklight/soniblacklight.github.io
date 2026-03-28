@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>SL YouTube Wrapper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    #msg {
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="msg" style="display:none;"></div>
+  <iframe id="player"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const player = document.getElementById("player");
+    const msg = document.getElementById("msg");
+
+    function showMessage(text) {
+      msg.style.display = "block";
+      msg.textContent = text;
+      player.style.display = "none";
+    }
+
+    const v = params.get("v");
+
+    if (!v) {
+      showMessage("Keine Video-ID übergeben.");
+    } else {
+      player.src =
+        "https://www.youtube.com/embed/" +
+        encodeURIComponent(v) +
+        "?autoplay=1&rel=0&controls=1&playsinline=1";
+    }
+  </script>
+</body>
+</html>
